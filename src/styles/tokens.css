@@ -1,0 +1,72 @@
+/* Hallmark · shape: wayfinding stela, department index, shelf, directory · genre: modern-minimal · theme: custom · job: buy · idea: "Головна Medilab — навігаційна стела медичного закладу: чотири відділи з літерою-кодом і стрілкою ведуть закупівельника у свій відділ" · vibe: "clinic wayfinding signs, calm white shelf, decisive green"
+ * paper: #FFFFFF · accent: #1FBF5B · display: Geologica · body: IBM Plex Sans · hero: white header over a dark teal stela, H1 left on eight columns, reference desk with phone and hours right, four lettered department signs and a facts row · nav: white bar, logo, six anchors, phone with hours, Viber button · footer: dark stela, three columns, logo on a white plate · surface: absolute · imagery: the product · signature: letters M S L V on green squares, the hospital sign system
+ * axes: white/geometric/green · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, client product photos are small white cut-outs, so they sit unframed on white at one object height and the signs carry the page */
+/* Hallmark · waive 7b · stamp says surface: absolute, accent ink token set · every Medilab product photo is a cut-out on a white JPG, so any tinted paper would show grey boxes around the shelf */
+/* Hallmark · waive 39b · the 98px buttons are the catalogue department signs, each a letter code plus a two-line department name · the concept draws the Medilab catalogue as a column of clinic signs, so each sign keeps its full name visible */
+/* Hallmark · waive 23 · stamp declares posture: committed, the green sits only on the four letter squares and the call button · the M S L V letter squares of the Medilab stela are the signature, so the first screen carries more green than the rest of the page */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). One token system for the whole site. */
+:root {
+  /* Palette (concept §8) */
+  --color-bg: #FFFFFF;
+  --color-text: #0C2E33;
+  --color-primary: #0F3D42;
+  --color-primary-2: #164A50;
+  --color-accent: #1FBF5B;
+  --color-accent-press: #18A84F;
+  --color-accent-ink: #0C2E33;
+  --color-accent-text: #0B7A3A;
+  --color-muted: #4E6366;
+  --color-muted-on-dark: #A9C4C2;
+  --color-surface: #EEF3F2;
+  --color-line: #C9D5D4;
+  --color-line-dark: #2F5D62;
+  --color-on-dark: #FFFFFF;
+  --color-focus: #0C2E33;
+  --color-focus-on-dark: #1FBF5B;
+  --color-scrim: #0C2E33;
+
+  /* Type (Geologica display + IBM Plex Sans text, self-hosted) */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, sans-serif;
+  --fs-letter: 6rem;
+  --fs-letter-sm: 3.5rem;
+  --fs-h1: clamp(2rem, 1.3rem + 3vw, 4rem);
+  --fs-h2: clamp(2.25rem, 1.8rem + 1.5vw, 3rem);
+  --fs-title: 1.5rem;
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --lh-tight: 1.05;
+  --lh-head: 1.15;
+  --lh-body: 1.55;
+
+  /* Spacing scale, step 8 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --s-11: 160px;
+
+  /* Layout */
+  --space: clamp(16px, 5vw, 120px);
+  --container: 1360px;
+  --header-h: 80px;
+  --bar-h: 56px;
+  --radius: 4px;
+  --tap: 44px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 200ms;
+}
+
+@media (max-width: 1079.98px) {
+  :root { --header-h: 64px; }
+}

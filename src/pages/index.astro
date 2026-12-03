@@ -1,0 +1,368 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import MobileBar from "../components/MobileBar.astro";
+import FutureLink from "../components/FutureLink.astro";
+import ProductItem from "../components/ProductItem.astro";
+import Icon from "../components/Icon.astro";
+import { brandGroups, brands, contacts, departments, pricesCheckedAt, products, socials, viber, whatsapp } from "../data/home";
+
+import uprobe from "../assets/products/uprobe-c5l.png";
+import luminis from "../assets/products/microderm-luminis-2.png";
+import actto from "../assets/products/actto-50rf.png";
+import selin from "../assets/products/selin.png";
+import bahil from "../assets/products/bahilonadiahach.png";
+import nagrudnyk from "../assets/products/stomatolohichnyi-nahrudnyk.png";
+
+const title = "Медтехніка Medilab — обладнання для клінік у Києві";
+const description =
+  "Інтернет-магазин медтехніки Medilab: медичне, стоматологічне, лабораторне та ветеринарне обладнання. Оплата за рахунком, розстрочка, доставка по Україні.";
+const soon = "Розділ у розробці";
+const consult = "Добрий день! Потрібна консультація щодо обладнання.";
+
+const images = { uprobe, luminis, actto, selin, bahil, nagrudnyk };
+const variants = ["lead", "side", "side", "row", "row", "row"] as const;
+const sizes = {
+  lead: "(min-width: 1080px) 52vw, (min-width: 768px) 45vw, 78vw",
+  side: "(min-width: 1080px) 22vw, (min-width: 768px) 45vw, 78vw",
+  row: "(min-width: 1080px) 28vw, (min-width: 768px) 30vw, 78vw",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "#organization",
+      name: "Medilab",
+      description: "Інтернет-магазин медтехніки: медичне, стоматологічне, лабораторне та ветеринарне обладнання.",
+      email: contacts.email,
+      telephone: ["+380952845030", "+380443372617", "+380505666936"],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Куренівський провулок, 17",
+        postalCode: "04073",
+        addressLocality: "Київ",
+        addressCountry: "UA",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+380952845030",
+        contactType: "sales",
+        availableLanguage: ["uk", "ru"],
+        hoursAvailable: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:00",
+          closes: "18:00",
+        },
+      },
+      sameAs: socials.map((s) => s.href),
+    },
+    {
+      "@type": "WebSite",
+      "@id": "#website",
+      name: "Medilab",
+      inLanguage: "uk",
+      publisher: { "@id": "#organization" },
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} rec="SEO-R003,R-SPD-003,R-SPD-005">
+  <script slot="head" type="application/ld+json" data-rec="SEO-R003" set:html={JSON.stringify(jsonLd)} />
+  <SiteHeader slot="header" />
+
+  <!-- 1. Stela: what and for whom, four departments, the reference desk -->
+  <Section id="hero" class="hero stela" rec="R-UX-001,SEO-R002,G-R002,M-R005">
+    <div class="container hero__grid">
+      <div class="hero__lead">
+        <h1 class="hero__title" data-rec="SEO-R002">Медичне, стоматологічне, лабораторне та ветеринарне обладнання</h1>
+        <p class="hero__sub">Інтернет-магазин медтехніки для закладів і фахівців: доставка по всій Україні, самовивіз у Києві.</p>
+      </div>
+
+      <div class="desk">
+        <a class="desk__phone" href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a>
+        <p class="desk__hours">{contacts.hours}</p>
+        <div class="desk__actions">
+          <a class="btn btn--primary" href={contacts.phoneMain.href}>
+            <Icon name="phone" size={20} />
+            <span>Подзвонити</span>
+          </a>
+          <a class="btn btn--light" href={viber(consult)}>
+            <Icon name="viber" size={20} />
+            <span>Консультація у Viber</span>
+          </a>
+        </div>
+      </div>
+
+      <ul class="signs" role="list" aria-label="Відділи каталогу">
+        {departments.map((d, i) => (
+          <li class="signs__item" style={`--i:${i}`}>
+            <a class="sign" href={`#${d.id}`} data-dept-link={d.id}>
+              <span class="code code--xl" aria-hidden="true">{d.letter}</span>
+              <span class="sign__text">
+                <span class="sign__name">{d.name}</span>
+                <span class="sign__subs">{d.signSubs}</span>
+              </span>
+              <Icon name="arrow" class="sign__arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="hero__cta-mobile">
+        <a class="btn btn--primary" href={contacts.phoneMain.href}>
+          <Icon name="phone" size={20} />
+          <span>Подзвонити</span>
+        </a>
+        <a class="btn btn--light" href={viber(consult)}>
+          <Icon name="viber" size={20} />
+          <span>Viber</span>
+        </a>
+      </div>
+
+      <ul class="facts" role="list">
+        <li>Оплата за рахунком ФОП і ТОВ</li>
+        <li>Розстрочка через 5 банків</li>
+        <li>Самовивіз у Києві</li>
+      </ul>
+    </div>
+  </Section>
+
+  <!-- 2. Departments of the catalogue -->
+  <Section id="catalog" class="catalog" rec="R-UX-003">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Відділи каталогу</h2>
+        <p class="section-lead">Чотири напрями й уцінка. Оберіть відділ, щоб побачити його розділи.</p>
+      </div>
+
+      <div class="dept" data-dept>
+        {departments.map((d, i) => (
+          <div class="dept__item" data-dept-item>
+            <h3 class="dept__head" id={d.id}>
+              <button class="dept__toggle" type="button" aria-expanded={i === 0 ? "true" : "false"} aria-controls={`${d.id}-body`}>
+                <span class="code" aria-hidden="true">{d.letter}</span>
+                <span class="dept__name">{d.name}<span class="dept__mark" aria-hidden="true"></span></span>
+                <Icon name="chevron" class="dept__chev" />
+              </button>
+            </h3>
+            <div class="dept__body" id={`${d.id}-body`} data-dept-body data-init-hidden={i === 0 ? undefined : ""}>
+              <p class="dept__panel-title" aria-hidden="true">{d.name}</p>
+              <ul class="dept__subs" role="list">
+                {d.subs.map((s) => (
+                  <li><FutureLink note={soon} class="dept__sub">{s}</FutureLink></li>
+                ))}
+              </ul>
+              <FutureLink note={soon} class="btn btn--line dept__all">
+                <span>Увесь відділ</span>
+                <Icon name="arrow" size={20} />
+              </FutureLink>
+            </div>
+          </div>
+        ))}
+        <div class="dept__aside">
+          <FutureLink note={soon} class="dept__extra">
+            <span class="code" aria-hidden="true">%</span>
+            <span class="dept__extra-text">
+              <span class="dept__extra-name">Уцінені товари</span>
+              <span class="dept__extra-note">Окремий розділ каталогу</span>
+            </span>
+          </FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 3. How an institution buys -->
+  <Section id="how-to-buy" class="buy stela" rec="R-UX-007">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Як купити закладу</h2>
+        <p class="section-lead">Оплата, розстрочка, доставка і самовивіз.</p>
+      </div>
+
+      <ul class="plates" role="list">
+        <li class="plate plate--a">
+          <p class="plate__fact">ФО, ФОП і ТОВ</p>
+          <div class="plate__body">
+            <h3 class="plate__title">Оплата на рахунок</h3>
+            <p class="plate__text">Рахунок для фізичних осіб, ФОП і юридичних осіб. Також готівкою під час самовивозу або післяплатою (2% + 20 грн, мінімум 300 грн).</p>
+          </div>
+        </li>
+        <li class="plate plate--b">
+          <p class="plate__fact">5 банків</p>
+          <h3 class="plate__title">Розстрочка і кредит</h3>
+          <ul class="plate__banks" role="list" aria-label="Банки-партнери">
+            <li>MonoBank</li><li>ПриватБанк</li><li>А-Банк</li><li>ПУМБ</li><li>Sense</li>
+          </ul>
+        </li>
+        <li class="plate plate--c">
+          <p class="plate__fact"><span class="num">від 50&nbsp;000</span> грн</p>
+          <h3 class="plate__title">Безкоштовна доставка по Україні</h3>
+          <p class="plate__text">Новою Поштою, у відділення або кур'єром. По Києву безкоштовно від 25&nbsp;000 грн.</p>
+        </li>
+        <li class="plate plate--d">
+          <p class="plate__fact">{contacts.street}</p>
+          <div class="plate__body">
+            <h3 class="plate__title">Самовивіз у Києві</h3>
+            <p class="plate__text">{contacts.hours}, {contacts.weekend}. Перед візитом уточніть наявність у менеджера.</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="buy__more">
+        <FutureLink note={soon}>Доставка та оплата</FutureLink>
+        <FutureLink note={soon}>Гарантія</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. On the shelf now -->
+  <Section id="products" class="shelf-section" rec="R-UX-004,R-UX-005,SEO-R004,R-SPD-004">
+    <div class="container">
+      <div class="shelf-head">
+        <h2 class="section-title">Зараз на полиці</h2>
+        <p class="shelf-note">Ціни станом на {pricesCheckedAt}. Наявність і ціну для закладу уточнюйте в менеджера.</p>
+      </div>
+      <ul class="shelf" role="list" aria-label="Товари">
+        {products.map((p, i) => (
+          <li>
+            <ProductItem product={p} image={images[p.key]} variant={variants[i]} sizes={sizes[variants[i]]} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <!-- 5. Why Medilab -->
+  <Section id="why" class="why" rec="R-UX-007">
+    <div class="container why__grid">
+      <div class="why__head section-head">
+        <h2 class="section-title">Чому Medilab</h2>
+      </div>
+      <ul class="claims claims--big" role="list">
+        <li class="claim">
+          <h3 class="claim__title">Прямі зв'язки з виробниками</h3>
+          <p class="claim__text">І власні складські приміщення.</p>
+        </li>
+        <li class="claim">
+          <h3 class="claim__title">Продукція відповідає стандарту ISO 13485:2012</h3>
+          <p class="claim__text">Стандарт системи управління якістю для медичних виробів.</p>
+        </li>
+        <li class="claim">
+          <h3 class="claim__title">Гарантія на всі товари і повернення протягом 14 днів</h3>
+          <p class="claim__text">Окрім товарів з коротким терміном придатності, як-от реагенти.</p>
+        </li>
+      </ul>
+      <ul class="claims claims--small" role="list">
+        <li class="claim">
+          <h3 class="claim__title">Курси навчання персоналу</h3>
+          <p class="claim__text">Для персоналу закладу, що працюватиме з обладнанням.</p>
+        </li>
+        <li class="claim">
+          <h3 class="claim__title">Лізингові програми і гнучка система знижок</h3>
+          <p class="claim__text">А ще розстрочка через MonoBank, ПриватБанк, А-Банк, ПУМБ і Sense.</p>
+        </li>
+      </ul>
+    </div>
+  </Section>
+
+  <!-- 6. Brand directory -->
+  <Section id="brands" class="brands" rec="R-UX-005">
+    <div class="container brands__layout">
+      <div class="section-head">
+        <h2 class="section-title">Покажчик брендів</h2>
+        <p class="section-lead">{brands.length} бренд у каталозі Medilab, за алфавітом.</p>
+        <FutureLink note={soon} class="btn btn--line brands__more">
+          <span>Усі бренди</span>
+          <Icon name="arrow" size={20} />
+        </FutureLink>
+      </div>
+      <div class="brands__list">
+        <ul class="index" role="list">
+          {brandGroups.map((g) => (
+            <li class="index__group">
+              <span class="index__letter" aria-hidden="true">{g.letter}</span>
+              <ul role="list">
+                {g.items.map((b) => <li class="index__name">{b}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 7. How to find us -->
+  <Section id="contacts" class="contacts stela" rec="R-UX-011">
+    <div class="container contacts__grid">
+      <div class="contacts__head section-head">
+        <h2 class="section-title">Як нас знайти</h2>
+      </div>
+      <div class="route">
+        <p class="route__street">{contacts.street}</p>
+        <p class="route__city">{contacts.city}</p>
+        <p class="route__hours"><strong>{contacts.hours}</strong><span>{contacts.weekend}</span></p>
+        <a class="btn btn--primary route__btn" href={contacts.route} target="_blank" rel="noopener noreferrer">
+          <span>Маршрут у Google Maps</span>
+          <Icon name="arrow" size={20} />
+        </a>
+      </div>
+      <ul class="channels" role="list">
+        <li>
+          <a class="channel" href={contacts.phoneMain.href}>
+            <span class="channel__icon"><Icon name="phone" /></span>
+            <span class="channel__main"><span class="channel__value">{contacts.phoneMain.label}</span><span class="channel__label">Мобільний, Viber і WhatsApp</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="channel" href={contacts.phoneCity.href}>
+            <span class="channel__icon"><Icon name="phone" /></span>
+            <span class="channel__main"><span class="channel__value">{contacts.phoneCity.label}</span><span class="channel__label">Міський, Київ</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="channel" href={contacts.phoneExtra.href}>
+            <span class="channel__icon"><Icon name="phone" /></span>
+            <span class="channel__main"><span class="channel__value">{contacts.phoneExtra.label}</span><span class="channel__label">Мобільний</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="channel" href={viber(consult)}>
+            <span class="channel__icon"><Icon name="viber" /></span>
+            <span class="channel__main"><span class="channel__value">Viber</span><span class="channel__label">Написати менеджеру</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="channel" href={whatsapp(consult)}>
+            <span class="channel__icon"><Icon name="whatsapp" /></span>
+            <span class="channel__main"><span class="channel__value">WhatsApp</span><span class="channel__label">Написати менеджеру</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="channel" href={contacts.telegram} target="_blank" rel="noopener noreferrer">
+            <span class="channel__icon"><Icon name="telegram" /></span>
+            <span class="channel__main"><span class="channel__value">Telegram-канал Medilab</span><span class="channel__label">Канал магазину</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="channel" href={`mailto:${contacts.email}`}>
+            <span class="channel__icon"><Icon name="mail" /></span>
+            <span class="channel__main"><span class="channel__value">{contacts.email}</span><span class="channel__label">Відділ продажів</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </Section>
+
+  <SiteFooter slot="footer" />
+  <MobileBar slot="footer" />
+</Base>
+
+<script>
+  import "../scripts/home.ts";
+</script>

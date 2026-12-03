@@ -1,0 +1,74 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import logo from "../assets/brand/medilab-logo.png";
+import { contacts, departments, socials } from "../data/home";
+
+const soon = "Розділ у розробці";
+const buyers = ["Доставка та оплата", "Гарантія", "Повернення товару", "Акції", "Уцінені товари"];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer" data-rec="R-UX-002,R-UX-011,S-R007">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="#top">
+          <Image src={logo} alt="Medilab" width={136} densities={[1, 2]} loading="lazy" />
+          <span class="visually-hidden">на початок сторінки</span>
+        </a>
+        <p class="site-footer__about">Інтернет-магазин медтехніки: медичне, стоматологічне, лабораторне та ветеринарне обладнання.</p>
+        <ul class="socials" role="list">
+          {socials.map((s) => (
+            <li>
+              <a class="socials__link" href={s.href} target="_blank" rel="noopener noreferrer">
+                <Icon name={s.name.toLowerCase() as "facebook" | "instagram" | "youtube" | "telegram"} size={22} />
+                <span class="visually-hidden">Medilab у {s.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <nav class="site-footer__col" aria-labelledby="f-depts">
+        <h2 class="site-footer__title" id="f-depts">Відділи</h2>
+        <ul role="list">
+          {departments.map((d) => (
+            <li><a class="site-footer__link" href={`#${d.id}`} data-dept-link={d.id}>{d.name}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="site-footer__col" aria-labelledby="f-buyers">
+        <h2 class="site-footer__title" id="f-buyers">Покупцям</h2>
+        <ul role="list">
+          <li><a class="site-footer__link" href="#how-to-buy">Як купити</a></li>
+          <li><a class="site-footer__link" href="#brands">Бренди</a></li>
+          {buyers.map((b) => (
+            <li><FutureLink note={soon} class="site-footer__link">{b}</FutureLink></li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Контакти</h2>
+        <ul role="list">
+          <li><a class="site-footer__link site-footer__link--num" href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a></li>
+          <li><a class="site-footer__link site-footer__link--num" href={contacts.phoneCity.href}>{contacts.phoneCity.label}</a></li>
+          <li><a class="site-footer__link site-footer__link--num" href={contacts.phoneExtra.href}>{contacts.phoneExtra.label}</a></li>
+          <li><a class="site-footer__link" href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+          <li class="site-footer__text">{contacts.street}, Київ</li>
+          <li class="site-footer__text">{contacts.hours}, {contacts.weekend}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__legal">
+      <p>© {year} Medilab</p>
+      <ul role="list">
+        <li><FutureLink note={soon} class="site-footer__link">Політика конфіденційності</FutureLink></li>
+        <li><FutureLink note={soon} class="site-footer__link">Договір оферти</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</footer>

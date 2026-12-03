@@ -1,0 +1,49 @@
+---
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { formatPrice, viber, type Product } from "../data/home";
+
+interface Props { product: Product; image: ImageMetadata; variant?: "lead" | "side" | "row"; sizes: string; }
+const { product, image, variant = "row", sizes } = Astro.props;
+const candidates = variant === "lead" ? [320, 480, 640, 800] : [240, 360, 480];
+const widths = [...new Set(candidates.map((w) => Math.min(w, image.width)))];
+const ask = `Добрий день! Цікавить консультація щодо: ${product.name}`;
+const nameId = `p-${product.key}`;
+---
+<article class:list={["item", `item--${variant}`]} aria-labelledby={nameId}>
+  <div class="item__media" data-reveal="shelf">
+    <Picture
+      src={image}
+      formats={["avif", "webp"]}
+      fallbackFormat="jpg"
+      widths={widths}
+      sizes={sizes}
+      alt={product.alt}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="item__body">
+    <p class="item__meta">
+      <span class="code" aria-hidden="true">{product.letter}</span>
+      <span class="visually-hidden">{product.dept}.</span>
+      {product.brand && <span>{product.brand}</span>}
+    </p>
+    <h3 class="item__name" id={nameId}>{product.name}</h3>
+    <p class="item__price">
+      <span class="visually-hidden">Ціна: </span><span class="price">{formatPrice(product.price)}</span>
+      {product.oldPrice && (
+        <s class="item__old"><span class="visually-hidden">Попередня ціна: </span>{formatPrice(product.oldPrice)}</s>
+      )}
+    </p>
+    <div class="item__actions">
+      <a class="btn btn--primary btn--sm" href={viber(ask)}>
+        <Icon name="viber" size={20} />
+        <span>Запитати у Viber</span>
+      </a>
+      <FutureLink note="Розділ у розробці" class="btn btn--line btn--sm">Детальніше</FutureLink>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import logo from "../assets/brand/medilab-logo.png";
+import { contacts, departments, viber } from "../data/home";
+
+const soon = "Розділ у розробці";
+const nav = [
+  { href: "#catalog", label: "Каталог" },
+  { href: "#how-to-buy", label: "Як купити" },
+  { href: "#brands", label: "Бренди" },
+  { href: "#why", label: "Про нас" },
+  { future: true, label: "Акції" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header" data-rec="R-UX-002,R-UX-011">
+  <div class="container site-header__row">
+    <a class="site-logo" href="#top">
+      <Image src={logo} alt="Medilab" width={136} densities={[1, 2]} loading="eager" fetchpriority="high" />
+      <span class="visually-hidden">на початок сторінки</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Головне меню">
+      <ul class="site-nav__list" role="list">
+        {nav.map((item) => (
+          <li class:list={[{ "site-nav__has-sub": item.href === "#catalog" }]}>
+            {item.future ? (
+              <FutureLink note={soon} class="site-nav__link">{item.label}</FutureLink>
+            ) : (
+              <a class="site-nav__link" href={item.href} data-nav={item.href!.slice(1)}>{item.label}</a>
+            )}
+            {item.href === "#catalog" && (
+              <ul class="site-nav__sub" role="list" aria-label="Відділи каталогу">
+                {departments.map((d) => (
+                  <li>
+                    <a class="site-nav__sublink" href={`#${d.id}`} data-dept-link={d.id}>
+                      <span class="code" aria-hidden="true">{d.letter}</span>{d.name}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <FutureLink note={soon} class="site-nav__sublink">
+                    <span class="code" aria-hidden="true">%</span>Уцінені товари
+                  </FutureLink>
+                </li>
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      <div class="site-nav__contacts">
+        <a class="site-nav__phone" style="white-space: nowrap" href={contacts.phoneMain.href}>{contacts.phoneMain.label}</a>
+        <a class="site-nav__phone" style="white-space: nowrap" href={contacts.phoneCity.href}>{contacts.phoneCity.label}</a>
+        <p class="site-nav__hours">{contacts.hours}, {contacts.weekend}</p>
+      </div>
+    </nav>
+
+    <div class="site-header__tools">
+      <FutureLink note={soon} class="icon-btn header-search">
+        <Icon name="search" />
+        <span class="visually-hidden">Пошук по каталогу</span>
+      </FutureLink>
+      <a class="header-phone" href={contacts.phoneMain.href}>
+        <span class="header-phone__num">{contacts.phoneMain.label}</span>
+        <span class="header-phone__hours">{contacts.hours}</span>
+      </a>
+      <a class="icon-btn header-call" href={contacts.phoneMain.href}>
+        <Icon name="phone" />
+        <span class="visually-hidden">Подзвонити</span>
+      </a>
+      <a class="btn btn--primary btn--sm header-viber" href={viber()}>
+        <Icon name="viber" size={20} />
+        <span>Viber</span>
+      </a>
+      <div class="lang-switch">
+        <span class="lang-switch__current" aria-current="true"><span class="visually-hidden">Мова: </span>UA</span>
+        <FutureLink note={soon} class="lang-switch__alt future-link--end">
+          <span lang="ru">RU</span>
+        </FutureLink>
+      </div>
+      <FutureLink note={soon} class="icon-btn header-cart future-link--end">
+        <Icon name="cart" />
+        <span class="visually-hidden">Кошик</span>
+      </FutureLink>
+      <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="site-nav">
+        <Icon name="menu" class="burger__open" />
+        <Icon name="close" class="burger__close" />
+        <span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+</header>
